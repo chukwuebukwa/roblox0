@@ -30,42 +30,26 @@
       "$properties": {
         "FilteringEnabled": true
       },
-      "Baseplate": {
-        "$className": "Part",
-        "$properties": {
-          "Anchored": true,
-          "Color": [
-            0.38823,
-            0.37254,
-            0.38823
-          ],
-          "Locked": true,
-          "Position": [
-            0,
-            -10,
-            0
-          ],
-          "Size": [
-            512,
-            20,
-            512
-          ]
-        }
+      "Terrain": {
+        "$path": "assets/Terrain.rbxm"
+      },
+      "Map": {
+        "$path": "assets/Workspace.rbxm"
       }
     },
+
     "Lighting": {
-      "$properties": {
-        "Ambient": [
-          0,
-          0,
-          0
-        ],
-        "Brightness": 2,
-        "GlobalShadows": true,
-        "Outlines": false,
-        "Technology": "Voxel"
-      }
+      "$path": "assets/Lighting.rbxm"
     },
+
+    "StarterGui": {
+      "$path": "assets/StarterGui.rbxm"
+    },
+
+    "StarterPack": {
+      "$path": "assets/StarterPack.rbxm"
+    },
+
     "SoundService": {
       "$properties": {
         "RespectFilteringEnabled": true

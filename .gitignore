@@ -1,4 +1,4 @@
-# Project place files
+# Generated/source place files (not committed - use rojo build)
 *.rbxlx
 *.rbxl
 
@@ -13,8 +13,8 @@ sourcemap.json
 /Packages
 /ServerPackages
 
-# Wally lock file
-wally.lock
+# Wally lock file - COMMIT this for reproducible builds
+# wally.lock
 
 # OS files
 .DS_Store
