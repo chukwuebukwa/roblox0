@@ -11,13 +11,52 @@ local BottomButtons = require(script.Parent.BottomButtons)
 local ItemsHotbar = require(script.Parent.ItemsHotbar)
 local Modal = require(script.Parent.Modal)
 local SpinWheel = require(script.Parent.SpinWheel)
+local CashMeter = require(script.Parent.CashMeter)
 
 local function App()
+	-- Cash state
+	local cash, setCash = React.useState(0)
+
 	-- Selected hotbar slot state
 	local selectedSlot, setSelectedSlot = React.useState(1)
 
 	-- Modal states
 	local showSpinWheel, setShowSpinWheel = React.useState(false)
+
+	-- Listen for ObjectCollected events from Katamari
+	React.useEffect(function()
+		local remotes = ReplicatedStorage:FindFirstChild("KatamariRemotes")
+		if not remotes then
+			-- Wait for remotes to be created
+			remotes = ReplicatedStorage:WaitForChild("KatamariRemotes", 10)
+		end
+
+		if remotes then
+			local objectCollected = remotes:FindFirstChild("ObjectCollected")
+			if objectCollected then
+				local connection = objectCollected.OnClientEvent:Connect(function(ball, object, newSize)
+					-- Calculate cash based on object size (bigger = more cash)
+					local size = 1
+					if object:IsA("BasePart") then
+						local s = object.Size
+						size = (s.X + s.Y + s.Z) / 3
+					end
+
+					-- Cash reward: base $10 + size bonus
+					local reward = math.floor(10 + size * 5)
+					setCash(function(current)
+						return current + reward
+					end)
+				end)
+
+				return function()
+					connection:Disconnect()
+				end
+			end
+		end
+
+		return function() end
+	end, {})
 
 	-- Handle button clicks - wire up your game logic here
 	local function handleLeftMenuClick(buttonId: string)
@@ -57,7 +96,13 @@ local function App()
 	return React.createElement("ScreenGui", {
 		ResetOnSpawn = false,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+		IgnoreGuiInset = true,  -- Hug the very top of screen
 	}, {
+		-- Cash meter at the top
+		CashMeter = React.createElement(CashMeter, {
+			cash = cash,
+		}),
+
 		LeftMenu = React.createElement(LeftMenu, {
 			onButtonClick = handleLeftMenuClick,
 		}),
@@ -80,7 +125,7 @@ local function App()
 		-- Spin Wheel Modal
 		SpinWheelModal = React.createElement(Modal, {
 			visible = showSpinWheel,
-			title = "🎰 Lucky Spin!",
+			title = "Lucky Spin!",
 			onClose = function()
 				setShowSpinWheel(false)
 			end,
