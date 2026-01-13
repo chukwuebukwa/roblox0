@@ -1,0 +1,26 @@
+# Project place files
+*.rbxlx
+*.rbxl
+
+# Roblox Studio lock files
+*.rbxlx.lock
+*.rbxl.lock
+
+# Rojo sourcemap
+sourcemap.json
+
+# Wally packages (installed via wally install)
+/Packages
+/ServerPackages
+
+# Wally lock file
+wally.lock
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+*.swp
+*.swo
